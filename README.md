@@ -182,7 +182,7 @@ DEV Framework is the free foundation: one repository, its documents and its gate
 
 ![DF next: questions and acceptance on the left, project status, quotas and computers on the right](assets/df-next-monitor.png)
 
-*The real DF next interface with demo projects. The interface is in Russian today; the text here is translated.*
+*DF next with demo projects.*
 
 **One screen for every project**
 
