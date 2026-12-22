@@ -24,7 +24,7 @@
 
 ## KE-2026-08-31-SCALE — custom scale retained 10k totals
 
-- Introduced: c48cf74; detected: 2026-08-31 review.
+- Introduced: 800a8e4; detected: 2026-08-31 review.
 - Where: template/AGENTS.md cost example, installer substitution.
 - Impact: 50k deployment estimate understated requests fivefold; 5k overstated twofold.
 - Cause: string substitution changed the label, not the calculated totals.
@@ -33,7 +33,7 @@
 
 ## KE-2026-08-31-KNOWLEDGE — lessons absent from installed projects
 
-- Introduced: c48cf74; detected: 2026-08-31 review.
+- Introduced: 800a8e4; detected: 2026-08-31 review.
 - Impact: provider/project switch loses rationale; the Main OS outbox incident was omitted.
 - Status: fixed in v0.2.0 working tree, not yet committed/accepted.
 - Verification: installed lesson bytes equal the canonical source; outbox and all five
@@ -41,7 +41,7 @@
 
 ## KE-2026-08-31-UPGRADE — no non-destructive upgrade protocol
 
-- Introduced: c48cf74; detected: 2026-08-31 review.
+- Introduced: 800a8e4; detected: 2026-08-31 review.
 - Impact: skip leaves old rules; Force overwrites project adaptation without a backup.
 - Status: fixed in v0.2.0 working tree, not yet committed/accepted.
 - Verification: forced replacement retains exact original bytes; project-owned docs are
@@ -75,7 +75,7 @@
   an interrupted run is repeated; replaced files stay in .devframework/backups/.
 - Native handoff pilot is blocked: Claude OAuth expired; Codex read commands denied by
   machine policy; Cursor agent unavailable in inspected CLI. See the evidence report.
-  Hosted CI has since run: on 24 September 2026 the workflow for `9efa0d7` was green on
+  Hosted CI has since run: on 24 September 2026 the workflow for `e868b23` was green on
   Windows and Ubuntu, Python 3.10 and 3.13. That does not close the native handoff pilot.
 
 ## KE-2026-09-24-DEVLOG-SCAN — local Devlog failed the package checks
@@ -95,7 +95,18 @@
 - Defence: the hook calls `python` directly (no bash), and `AGENTS.md` §0, which Cursor reads natively,
   tells the agent to run `navigate.py brief` first. No always-apply plugin rule: it would cost tokens in
   every project without the framework. Add one only if a live session shows the agent skipping §0.
-- Status: open (host defect). Live result per Cursor version is recorded in HOSTS_PLAN §4.
+- Live check 6 October 2026, Cursor 3.23.12, Windows: the context was not dropped by Cursor — **our hook printed
+  nothing**. Plugin hooks get no `CURSOR_PROJECT_DIR`; the folder comes only in stdin `workspace_roots`, written
+  URI-style (`/d:/DEV/x`), which `Path()` reads as drive-relative. Fixed: `session_start.py` reads stdin (UTF-8, so a
+  Cyrillic folder survives a cp1251 locale) and normalises `/d:/`. Regression: `tests/test_agent.py`
+  `test_session_hook_…`, failing on each of the three old behaviours. The AGENTS.md fallback worked meanwhile
+  (the agent ran the brief itself, doctor READY).
+- Re-check after the fix (6 Oct, 10:13 UTC): our hook returned the brief and Cursor logged it as the one valid
+  response (`Hook 3 … returned valid response`), yet the agent still did not see it and ran the brief itself.
+  Timing: sessionStart requested 10:13:02.2, first prompt submitted 10:13:04.4, our hook done 10:13:07.7 (5.3 s,
+  running beside the Claude-install hook, whose plain-text output Cursor rejects as invalid JSON — harmless).
+  Open question: race (hook slower than the first prompt) or a drop regardless of timing.
+- Status: our defect fixed; host behaviour under investigation. The AGENTS.md fallback works (doctor READY).
 
 ## KE-2026-10-02-CONSOLE-ENCODING — install.py --help crashed on a cp1251 console
 

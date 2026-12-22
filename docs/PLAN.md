@@ -67,7 +67,7 @@ and finish command failures. No real user data or external service writes.
 
 ## Handoff
 
-- Baseline: main, d3d63d2. Started from a clean working tree.
+- Baseline: main, 6d748bc. Started from a clean working tree.
 - Current portion: portions 5-7 verified; portion 8 fixture verified, native handoff blocked.
 - Verification: first full run, 53 tests passed in 92.480s on Windows, Python 3.11.15,
   PowerShell 7.6.4. Includes actual child-process crash and wrapper preview. No skips.

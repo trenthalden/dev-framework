@@ -95,7 +95,7 @@ class NavigateJsonTests(unittest.TestCase):
             json.dumps({
                 "testing": "lean",
                 "areas": [
-                    {"glob": "MainOS.Mac/**/Run/**", "areas": ["UI", "JOB", "BULK"]},
+                    {"glob": "App.Mac/**/Run/**", "areas": ["UI", "JOB", "BULK"]},
                     {"glob": "**/*Sync*.swift", "areas": ["DB", "TX"]},
                 ],
             }, ensure_ascii=False, indent=2),
@@ -142,15 +142,15 @@ class NavigateJsonTests(unittest.TestCase):
 
         code, data, _ = self._json(
             "health", "--paths",
-            "MainOS.Mac/Sources/MainOSMacCore/Run/**",
+            "App.Mac/Sources/AppCore/Run/**",
             "docs/notes.md",
             "--json",
         )
         self.assertEqual(code, 0)
         self.assertEqual(data["areas"], ["BULK", "JOB", "SCOPE", "UI"])
         self.assertEqual(len(data["matched"]), 1)
-        self.assertEqual(data["matched"][0]["path"], "MainOS.Mac/Sources/MainOSMacCore/Run/**")
-        self.assertEqual(data["matched"][0]["globs"], ["MainOS.Mac/**/Run/**"])
+        self.assertEqual(data["matched"][0]["path"], "App.Mac/Sources/AppCore/Run/**")
+        self.assertEqual(data["matched"][0]["globs"], ["App.Mac/**/Run/**"])
         self.assertEqual(data["matched"][0]["areas"], ["BULK", "JOB", "UI"])
         self.assertEqual(data["unmapped"], ["docs/notes.md"])
 
@@ -243,7 +243,7 @@ class NavigateJsonTests(unittest.TestCase):
     def test_health_ui_text_byte_identical_without_json(self):
         result = self._run("health", "ui")
         self.assertEqual(result.returncode, 0)
-        text = result.stdout.decode("utf-8")
+        text = result.stdout.decode("utf-8").replace("\r\n", "\n")  # Windows text stdout is CRLF
         self.assertIn("| SCOPE-1 |", text)
         self.assertIn("| UI-1 |", text)
         self.assertNotIn("| DB-1 |", text)
@@ -259,7 +259,7 @@ class NavigateJsonTests(unittest.TestCase):
     def test_json_commands_deterministic_across_hashseeds(self):
         commands = [
             ["health", "ui", "--json"],
-            ["health", "--paths", "MainOS.Mac/Sources/MainOSMacCore/Run/**", "docs/notes.md", "--json"],
+            ["health", "--paths", "App.Mac/Sources/AppCore/Run/**", "docs/notes.md", "--json"],
             ["known-errors", "--json", "--text-file", str(self.repo / "BRIEF.md"), "--full"],
             ["ids", "--check", "UC-001", "JOB-1", "FR-001", "KE-2099-01-01-NOPE", "--json"],
         ]

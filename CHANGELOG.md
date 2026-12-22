@@ -5,6 +5,15 @@ changed defaults. Read this file before updating. Tags use `dev-framework--vX.Y.
 
 ## Unreleased
 
+## 1.7.1 — 2026-12-22
+
+- Cursor session hook: read the project folder from the hook's stdin (`workspace_roots`), accept
+  URI-style Windows paths (`/d:/…`) and non-ASCII folder names. Before this the hook printed nothing
+  in Cursor 3.23. KE-2026-10-02-CURSOR-SESSIONSTART.
+- Cursor install instructions: copy the repository; a directory junction is not loaded.
+- Tests: the text output check of `navigate.py health` accepts Windows line endings, which failed CI for 1.7.0.
+- README: current version, test and platform facts; DF next, the paid full version, is described.
+
 ## 1.7.0 — 2026-11-20
 
 - Machine-readable navigation for orchestration consumers: `navigate.py health --json`,

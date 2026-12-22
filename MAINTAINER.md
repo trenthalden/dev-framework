@@ -167,7 +167,7 @@ symlinks, Windows junctions, hard-linked target files and overlapping source/tar
 |---|---|---|
 | **Hermes Agent** | `hermes plugins install trenthalden/dev-framework` → `hermes plugins enable dev-framework` (plugins load at process start; the Desktop app needs a restart) | tools `df_init`, `df_check`, `df_nav`; skills `dev-framework:df-import`, `dev-framework:df-catch-up`; CLI `hermes devframework` |
 | **Claude Code** | `/plugin marketplace add trenthalden/dev-framework` → `/plugin install dev-framework@dev-framework` | skills `df-init`, `df-check`, `df-nav`, `df-import`, `df-catch-up` (each is also a slash command, e.g. `/dev-framework:df-init`); a `SessionStart` hook that injects the project brief automatically when the working directory is a framework project |
-| **Cursor** | copy or link the repository into `~/.cursor/plugins/local/dev-framework`, then restart Cursor (Marketplace listing not published yet); for development a directory junction to the clone makes every edit live at the next session | the same five skills from `.cursor-plugin/plugin.json`; a `sessionStart` hook (`hooks/cursor.json`, the same `session_start.py --format cursor-json`). Cursor may drop hook context (KE-2026-10-02-CURSOR-SESSIONSTART); `AGENTS.md` §0 still leads the agent to the brief |
+| **Cursor** | copy the repository into `~/.cursor/plugins/local/dev-framework`, then reload the window (Marketplace listing not published yet). A directory junction is **not** loaded (Cursor 3.18.9: 0 plugins); re-copy after edits. Cursor also loads an installed Claude Code plugin, so with both installed the hook runs twice | the same five skills from `.cursor-plugin/plugin.json`; a `sessionStart` hook (`hooks/cursor.json`, the same `session_start.py --format cursor-json`). Cursor may drop hook context (KE-2026-10-02-CURSOR-SESSIONSTART); `AGENTS.md` §0 still leads the agent to the brief |
 | **Codex, any agent with a shell** | clone the repository; the skills are standard `SKILL.md` files | `python scripts/install.py`, then `.devframework/navigate.py` and `.devframework/check.py` in the project |
 
 The framework itself is the same in every host: `template/` + `scripts/install.py` + the `.devframework/` tools,
@@ -294,7 +294,7 @@ remote services or commits. Twelve scenario tests cover install/update/backup, t
 brief, the hook, host rules, the devlog, and the rule that a local Devlog is not product documentation.
 
 The GitHub CI workflow runs this command on Windows and Ubuntu with Python 3.10 and 3.13, and with
-read-only repository permissions. A green run was observed on 24 September 2026 for commit `9efa0d7`.
+read-only repository permissions. A green run was observed on 24 September 2026 for commit `e868b23`.
 A past green run is not a promise about the next one.
 Local results and unverified environments are recorded in [the active plan](docs/PLAN.md).
 The reproducible handoff fixture and actual native-provider access results are documented

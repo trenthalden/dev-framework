@@ -3,11 +3,13 @@
 ![DEV Framework](assets/banner.svg)
 
 [![CI](https://github.com/trenthalden/dev-framework/actions/workflows/verify.yml/badge.svg)](https://github.com/trenthalden/dev-framework/actions/workflows/verify.yml)
-![version 1.6.2 beta](https://img.shields.io/badge/version-1.6.2%20beta-6E56CF)
+![version 1.7.1 beta](https://img.shields.io/badge/version-1.7.1%20beta-6E56CF)
 ![license MIT](https://img.shields.io/badge/license-MIT-6E56CF)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-6E56CF)
 
 **Stop vibecoding chaos with an AI-native workflow that keeps architecture, use cases, tests, and documentation connected.**
+
+This is the first, foundational version of my method for building software with AI agents: free, open and usable on its own. The full system, with orchestration across models and computers, a project monitor and night batches, is [DF next](#df-next-the-full-version), a paid product. [Contact me](https://www.linkedin.com/in/lmofficial/) for access.
 
 ## Why this exists
 
@@ -15,7 +17,7 @@ An agent that sees only the current code spends the next session recovering deci
 
 ![Development cycle](assets/development-cycle.svg)
 
-The project stores what it is for, what must not break, and how those claims are checked. An agent can read that context instead of reconstructing it from code alone. It does not mean the agent may change the project without a person accepting the result. No origin story is claimed beyond the order above.
+The project stores what it is for, what must not break, and how those claims are checked. An agent can read that context instead of reconstructing it from code alone. It does not mean the agent may change the project without a person accepting the result.
 
 Two results you can see:
 
@@ -37,7 +39,7 @@ Python 3.10+ and Git. The framework itself is the Python standard library only. 
 | Session start | In a Claude Code or Cursor framework project, one hook runs the plugin's own code, then `git fetch` on that project's upstream. Nothing is uploaded. If fetch fails, the brief says the upstream was not checked. |
 | Where data sits | In the target project. An optional Devlog stays local and is git-ignored on a public repository. |
 | Removal | There is no uninstaller. Delete the files the preview listed, after you review them. An update does not delete a file the package stopped shipping; it reports it and keeps it. |
-| Platforms | Package tests run in CI on Windows and Ubuntu, Python 3.10 and 3.13. A live plugin walkthrough was done on Windows. macOS is not verified. |
+| Platforms | Package tests run in CI on Windows and Ubuntu, Python 3.10 and 3.13. A live plugin walkthrough was done on Windows. The package tests also passed on one Mac (macOS 26, Python 3.14) on 22 December 2026; macOS is not in CI. |
 | Secret scan | A text heuristic. Not a security audit. History and built artifacts are not scanned. |
 | Vulnerability reports | No private channel is configured. See [SECURITY.md](SECURITY.md). Do not put secrets in a public issue. |
 
@@ -134,7 +136,7 @@ Rules, a project fact file, a use-case catalogue, and small checks. No applicati
 
 ## Customize safely
 
-These are the supported switches in 1.6.1. There is no switch that turns `doctor` off.
+These are the supported switches in this version. There is no switch that turns `doctor` off.
 
 - `--kind product|tool|explore` chooses the document set. A project can grow toward `product`. It does not shrink.
 - `testing` chooses lean or advanced. At 10,000 users or more, lean prints a warning. It does not change the setting for you.
@@ -149,7 +151,7 @@ A profile selects a workflow. It cannot weaken the checks. Per-rule on/off switc
 |---|---|---|
 | Hermes Agent | `hermes plugins install trenthalden/dev-framework`, then `hermes plugins enable dev-framework` | tools `df_init`, `df_check`, `df_nav` |
 | Claude Code | `/plugin marketplace add trenthalden/dev-framework`, then `/plugin install dev-framework@dev-framework` | `/dev-framework:df-init`, `/dev-framework:df-check`, `/dev-framework:df-nav` |
-| Cursor | copy or link the repository into `~/.cursor/plugins/local/dev-framework`, then restart Cursor (Marketplace listing not published yet) | skills `df-init`, `df-check`, `df-nav` |
+| Cursor | copy the repository into `~/.cursor/plugins/local/dev-framework`, then restart Cursor (Marketplace listing not published yet) | skills `df-init`, `df-check`, `df-nav` |
 | Any agent with a shell | clone this repository | `python scripts/install.py`, then `.devframework/check.py` |
 
 Plugins load at process start. The Hermes desktop app needs a restart after enable. The Claude Code and Cursor hooks are silent outside a framework project, and they do not execute code from the repository you opened. Cursor sometimes drops a session-start hook's context; then the agent still reaches the brief through `AGENTS.md`.
@@ -159,8 +161,83 @@ Plugins load at process start. The Hermes desktop app needs a restart after enab
 - `doctor` checks structure and the links it knows about. It does not know whether a use case describes the right store, or whether the tests test the right behaviour.
 - `finish` runs the commands configured in the project. A green `doctor` is not a green `finish`.
 - Recorded plugin-versus-skills numbers are in [evals/RESULTS.md](evals/RESULTS.md). The skills rows list grok-4.6 and the plugin rows list gpt-5.6-terra, so those ratios are not a same-model result.
-- This release has 12 scenario tests. On 24 September 2026 they finished in 21.5 seconds on Windows, Python 3.11.15. Tag `dev-framework--v1.6.0` described 11. One machine is not a guarantee.
-- CI on commit `9efa0d7` was green for Windows and Ubuntu, Python 3.10 and 3.13. That run does not include 1.6.1. The workflow runs again on this push; a past green run is not this release's result.
+- This release has 33 package tests. They cover the installer, the gates, navigation and the session hook, not the quality of your project.
+- The badge above shows the latest CI run on Windows and Ubuntu, Python 3.10 and 3.13.
+
+## DF next: the full version
+
+DEV Framework is the free foundation: one repository, its documents and its gates. **DF next** is the full system built on top of it, for running several AI-built projects at once. It is a paid product with a private repository.
+
+**[Message me on LinkedIn](https://www.linkedin.com/in/lmofficial/)** for a demo, access, or help setting it up for your team. Repository: [trenthalden/df-next](https://github.com/trenthalden/df-next) (private, so GitHub shows 404 until you are given access).
+
+![DF next: questions and acceptance on the left, project status, quotas and computers on the right](assets/df-next-monitor.png)
+
+*The real DF next interface with demo projects. The interface is in Russian today; the text here is translated.*
+
+**One screen for every project**
+
+- A desktop monitor for macOS: which projects are working, waiting for you or done, who works on what and for how long.
+- A small always-on-top widget with a global hotkey: today's budget per account and the load of every computer.
+- Model quotas per account: 5-hour window, week and a daily budget. Unspent budget carries over to the next day.
+- CPU and memory load of every connected computer.
+- A daily summary: tasks, chat time and agent time per project, today and this week.
+- One click opens the project's latest chat. An alert with a countdown appears when an agent needs your approval.
+
+![DF next widget](assets/df-next-widget.png)
+
+![DF next daily summary](assets/df-next-summary.png)
+
+**Questions and decisions that do not get lost**
+
+- Agents ask with answer options and mark the one they recommend. You click, or write your own answer.
+- The answer returns to the chat that asked, even if that chat is closed. Every answer keeps a short code, and earlier answers stay in history.
+- Work that needs your decision waits in one acceptance queue: accept, request changes or ask for an explanation. An agent cannot accept its own work for you.
+- Several waiting items can be combined into one acceptance pack.
+
+**Orchestration across models and computers**
+
+- A lead agent splits a batch and gives each part to a worker. Claude, Codex, Cursor, DeepSeek and local open-weight models are supported.
+- A router picks the worker by budget and quota, with a stronger worker as a fallback when the economy one fails. You can also pick the worker yourself.
+- Heavy tests, builds and Codex workers run on your other Mac or Windows computers. The exact commit is delivered there and the result comes back.
+- Workers ask the lead agent instead of guessing. Only product decisions reach you.
+- You can add a correction to a run that is already working.
+- After two failures on the same scope, DF next asks for a better task instead of trying a third time.
+- Separate git worktrees for workers, and task chains with limited retries *(beta)*.
+
+**Acceptance by proof**
+
+- A brief is checked before a worker starts: scope, allowed files and named tests.
+- A result is accepted only if the changed files are inside the allowed scope and the named tests really ran. A missing, skipped, old or already green test does not count.
+- In the first month this gate rejected 27% of 700 judged runs.
+- Heavy tests wait in a queue, so several projects do not overload one computer *(beta)*.
+
+**Night batches and long work**
+
+- Leave a plan in the evening and agents work through it overnight. One December night was 62 agent runs across four projects.
+- A chat wakes up by itself when its workers have finished and wait for review.
+- Pause everything with one button and continue later from saved handoffs.
+- After a night or a reboot, agents are told what time it is and which work is no longer running.
+- Night mode closes extra apps and keeps the Mac awake *(beta)*. The Mac can shut down when everyone has finished.
+
+**Documentation that keeps up**
+
+- Two layers: what works today and what is planned, with checked Mermaid and PlantUML diagrams.
+- Agents are warned when the code has moved ahead of the documents.
+- A push goes out only after the documents are settled, the final gate passes and you have said so.
+- The project documentation as one browsable HTML page.
+- A new project in one call, with your defaults.
+- An analyst role that writes down findings and open questions before anyone builds *(beta)*.
+
+**What it needs:** [Hermes Agent](https://hermes-agent.nousresearch.com/docs) and a Mac for the monitor. Extra computers can run macOS or Windows. It also works with a single model account.
+
+| | DEV Framework | DF next |
+|---|---|---|
+| Price | free, MIT | paid, on request |
+| Scope | one repository | many projects at once |
+| Project documents, use cases, `doctor` and `finish` gates | yes | yes |
+| Agent orchestration, model router, several computers | no | yes |
+| Monitor, widget, question and acceptance queue | no | yes |
+| Night batches | no | yes |
 
 ## Contributing
 
@@ -170,6 +247,6 @@ Issues and pull requests are welcome. There is no response-time commitment and n
 
 [MIT](LICENSE). Copyright (c) 2026 Trent Halden.
 
-This grant covers this repository. It does not cover a dependency's license, and it does not pre-approve a later module that is published separately.
+This grant covers this repository. It does not cover a dependency's license, and it does not pre-approve a later module that is published separately. DF next is a separate product and is not covered by it.
 
 Maintainer guide, including installer and host details: [MAINTAINER.md](MAINTAINER.md).

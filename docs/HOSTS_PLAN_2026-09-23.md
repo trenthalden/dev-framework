@@ -101,7 +101,17 @@ output is `{"additional_context": …}`, but it is often dropped (KE-2026-10-02-
 - [x] No always-apply plugin rule: `AGENTS.md` §0 is the fallback when the hook context is dropped.
 - [x] Tests: `.cursor-plugin` version = `VERSION`, manifest hook file is not Claude's; cursor-json hook gives
       valid JSON with the brief from `CURSOR_PROJECT_DIR` and stays silent outside. Each failed once on a planted defect.
-- [ ] Live run in Cursor 3.18.9 through a junction `~/.cursor/plugins/local/dev-framework` → this repository:
+- [x] Plugin loads in Cursor 3.23.12 from a **copy** in `~/.cursor/plugins/local/dev-framework` (`loadUserLocalPlugin
+      dev-framework loaded`); a junction there is skipped silently (0 plugins). Cursor also loads the Claude Code install
+      (`loadClaudePlugin dev-framework@dev-framework`), so both session hooks run — dedupe pending.
+- [x] Hook runs on Windows: `python …/session_start.py --format cursor-json`, exit 0, ~1 s; silent in a window with no
+      folder (`workspace_roots: []`). A Cursor "Project" chat runs as a cloud agent in `/workspace` without plugins.
+- [x] Local editor window on this repository (6 Oct): brief **not** in context, the agent ran it itself via AGENTS.md
+      (doctor READY). Cause was ours: empty hook output — fixed (stdin `workspace_roots`, `/d:/` paths, UTF-8),
+      see KE-2026-10-02-CURSOR-SESSIONSTART.
+- [x] Re-run after the fix: hook output accepted by Cursor, still not in the agent's context; it finished 3.3 s after
+      the first prompt. Next: the same test with a 10-second pause before the first prompt (race vs drop).
+- [ ] Brief arrives in context in a local editor window opened on a framework folder:
       plugin listed with five skills; no second load of `hooks/hooks.json`; new chat in a framework project gets
       the brief (record: hook or AGENTS.md); silent in a non-framework project; `df-init` → doctor → finish.
 - [ ] Release (separate authorization): `VERSION` 1.7.0 in all four manifests, tag, Cursor Marketplace submission.

@@ -11,7 +11,7 @@ import subprocess
 import sys
 from unittest.mock import patch
 
-from common import ROOT, WorkspaceTest
+from common import ROOT, WorkspaceTest, install
 import hostcheck
 import transcript
 from verification import doctor
@@ -59,10 +59,10 @@ class AgentTests(WorkspaceTest):
                              cwd=self.target, capture_output=True, text=True, encoding="utf-8", timeout=60)
         return run.returncode, run.stdout
 
-    def hook(self, cwd, *args, project_var="CLAUDE_PROJECT_DIR"):
+    def hook(self, cwd, *args, project_var="CLAUDE_PROJECT_DIR", stdin=""):
         env = {k: v for k, v in os.environ.items() if not k.endswith("_PROJECT_DIR")}
-        env.update(PYTHONDONTWRITEBYTECODE="1", **{project_var: str(cwd)})
-        run = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/session_start.py"), *args], cwd=self.base, env=env,
+        env.update(PYTHONDONTWRITEBYTECODE="1", **({project_var: str(cwd)} if project_var else {}))
+        run = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/session_start.py"), *args], cwd=self.base, env=env, input=stdin,
                              capture_output=True, text=True, encoding="utf-8", timeout=120)
         self.assertEqual(run.returncode, 0, run.stderr)
         return run.stdout
@@ -146,6 +146,15 @@ class AgentTests(WorkspaceTest):
         self.assertEqual(self.hook(self.base, *cursor, project_var="CURSOR_PROJECT_DIR"), "")
         context = json.loads(self.hook(self.target, *cursor, project_var="CURSOR_PROJECT_DIR"))["additional_context"]
         self.assertIn("session brief", context)
+        # Cursor 3.23 plugin hooks: no project variable, the folder only in stdin as "/d:/x" (Windows) or "/x"
+        uri_path = str(self.target).replace("\\", "/")
+        uri_path = uri_path if uri_path.startswith("/") else "/" + uri_path
+        out = self.hook(self.target, *cursor, project_var=None, stdin=json.dumps({"workspace_roots": [uri_path]}))
+        self.assertIn("session brief", json.loads(out)["additional_context"])
+        cyrillic = self.base / "Проект"  # Cursor sends UTF-8 stdin; a cp1251 locale must not mangle the folder
+        install.install(cyrillic, name="Cyrillic")
+        raw = json.dumps({"workspace_roots": [str(cyrillic)]}, ensure_ascii=False)
+        self.assertIn("session brief", json.loads(self.hook(cyrillic, *cursor, project_var=None, stdin=raw))["additional_context"])
 
     def test_host_rules_that_fight_the_framework_until_the_operator_decides(self):
         self.init()

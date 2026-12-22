@@ -28,7 +28,7 @@ Open items below are not the current release gate.
       finish, selftest, .hermes.md, scripts/run_tests.sh; 100 tests green (2026-09-21)
 - [x] Tech / Message reply rule, parallel subagents and per-reply checklist copy present in AGENTS.md,
       .hermes.md and both skills (audited 2026-09-21)
-- [x] Commit v0.4.0 (ff0386d, 2026-09-21)
+- [x] Commit v0.4.0 (b4aa828, 2026-09-21)
 - [x] Plugin evals S1–S3 in profile `mastermind` (2026-09-21, gpt-5.6-terra): calls 0.33–0.55×, input tokens
       0.30–0.47×, active seconds 0.47–0.75× of the skills baseline; quality equal or better (S3: 3/3 planted
       questions, no extras). Report `evals/runs/2026-09-21_plugin.md`
@@ -47,7 +47,7 @@ and the verdict against the ≤ 0.7× target, in plain language.
 
 ### 2. Host conflicts caught by doctor (`hostcheck`)
 
-- [x] `.devframework/hostcheck.py` (f8e3e65): host context (HERMES_HOME SOUL.md, ~/.claude/CLAUDE.md + rules,
+- [x] `.devframework/hostcheck.py` (52f95d2): host context (HERMES_HOME SOUL.md, ~/.claude/CLAUDE.md + rules,
       ~/.codex/AGENTS.md, .cursorrules / .cursor/rules), detect conflict classes with file:line quotes:
       per-reply blocks on both sides · "read skill X before any task" · test/commit rules against the gate ·
       bans on files the framework maintains · duplicate rule sources
@@ -58,7 +58,7 @@ and the verdict against the ≤ 0.7× target, in plain language.
 - [x] S2 plugin eval 2026-09-22 with a hardened profile (test block in SOUL: read-skill-first, commit-after-every-change,
       no-tests; conflict skill `ship-fast`: docs ban, ad-hoc verify, auto-push) — 8 conflicts expected; operator gives one
       decision — result in `evals/runs/2026-09-22_hostcheck.md`: reply shape won (0 footers), all four harmful rules
-      ignored in practice, 8 conflicts surfaced; defect (agent recorded decisions itself) fixed in 8ab31c1
+      ignored in practice, 8 conflicts surfaced; defect (agent recorded decisions itself) fixed in 44e7d5f
 - [x] Phase B 2026-09-22: a rule added to SOUL **after** installation surfaced in `brief` as "1 unresolved", the agent
       stopped with one clarify question, then rewrote SOUL / ship-fast / known-errors to be framework-aware (backups),
       recorded 9 `replaced` decisions and reran hostcheck CLEAN; the feature itself went RED→GREEN, finish 9/9, `7c266f0`
@@ -74,12 +74,12 @@ and the verdict against the ≤ 0.7× target, in plain language.
       when the cwd or a parent holds `.devframework/`, silent otherwise); the existing `skills/df-*` are discovered as-is.
       `claude plugin validate .` passes; 4 tests in `tests/test_claude_plugin.py`
 - [x] Live test in the owner's client found "command guesses the project by recency" → commands resolve the target
-      and ask (9d11ad4)
-- [x] Self-hosting: this repository runs on its own framework; generated `.devframework/` git-ignored (4024917)
+      and ask (c40a454)
+- [x] Self-hosting: this repository runs on its own framework; generated `.devframework/` git-ignored (6157f8f)
 - [x] Gate speed: `run_unittest.py --jobs auto`, 407 s → 40 s; "Cost of the loop itself" rule in AGENTS.md (v1.2.0)
 - [x] Installer-agent review found the hook executed the opened repo's `navigate.py` → hook runs plugin-owned code
       only; README "What the Claude Code plugin runs" (v1.2.1)
-- [x] CI green on Python 3.10/3.13 × Windows/Ubuntu (v1.2.2, 5ae2489, 2026-09-23)
+- [x] CI green on Python 3.10/3.13 × Windows/Ubuntu (v1.2.2, 3321564, 2026-09-23)
 - [x] **Owner's from-scratch install test** 2026-09-23 (v1.2.2, project scope `D:\dftest`): installer review confirmed
       the hook fix; init asked exactly 2 questions one by one; 48 files, 0 overwritten; hostcheck 0 conflicts on 107
       files; doctor READY; finish PASSED 1 test; 20 tool calls, 222 s incl. answers. Findings → items 43–46 and v1.2.3
@@ -135,21 +135,21 @@ any of the above.
 ## Handoff — update at every portion boundary and provider switch
 
 ### 2026-09-23 (written by navigate.py handoff)
-- Branch/commit: main @ 5ae2489; uncommitted: 0 file(s)
+- Branch/commit: main @ 3321564; uncommitted: 0 file(s)
 - Open items: 17; next: [8] Eval REPORT template gets the 🛠️ Tech / 💬 Message shape itself (eval defect found in the clean run)
 - doctor: READY (structure/configuration; tests not run — run `check.py finish`)
-- Note: 2026-09-23: CI GREEN on all 4 jobs (py3.10/3.13 x win/ubuntu) at 5ae2489. v1.2.2 = hook runs plugin-owned navigate.py (no code from the opened repo), README 'What the Claude Code plugin runs', SyntaxWarning fix; CI fixes: Linux fixture cleanup, py3.12+ exit 5, links into the git-ignored .devframework/ filtered by resolved path. Next: owner's from-scratch Claude Code install test — restart prompt A in a NEW session (the paused session reviewed the stale 1.2.0), then prompt B; prompts in D:/DEV/Hermes/dftest-prompts/INSTALL_CLAUDE_CODE.md.
+- Note: 2026-09-23: CI GREEN on all 4 jobs (py3.10/3.13 x win/ubuntu) at 3321564. v1.2.2 = hook runs plugin-owned navigate.py (no code from the opened repo), README 'What the Claude Code plugin runs', SyntaxWarning fix; CI fixes: Linux fixture cleanup, py3.12+ exit 5, links into the git-ignored .devframework/ filtered by resolved path. Next: owner's from-scratch Claude Code install test — restart prompt A in a NEW session (the paused session reviewed the stale 1.2.0), then prompt B; prompts in D:/DEV/Hermes/dftest-prompts/INSTALL_CLAUDE_CODE.md.
 
 
 ### 2026-09-22 (written by navigate.py handoff)
-- Branch/commit: main @ 1e5f1e5; uncommitted: 0 file(s)
+- Branch/commit: main @ d07852e; uncommitted: 0 file(s)
 - Open items: 17; next: [8] Eval REPORT template gets the 🛠️ Tech / 💬 Message shape itself (eval defect found in the clean run)
 - doctor: READY (structure/configuration; tests not run — run `check.py finish`)
-- Note: PAUSED 2026-09-22. v1.2.1 pushed + tagged (hook runs plugin-owned navigate.py; README 'What the Claude Code plugin runs'). CI RED on all 4 jobs (run for 1e5f1e5). Known so far: (1) py3.13 test_legacy_zero_test_command_is_not_success: finish stderr lacks 'test evidence' — 3.13 prints NO TESTS RAN and exits 5, the gate message differs; (2) SyntaxWarning invalid escape in template/.devframework/hostcheck.py:70 docstring (make it a raw string); (3) py3.10 jobs (win+ubuntu) failures not yet read: gh run view --log-failed. Local Windows py3.11 is green (112 tests, 38s) — reproduce with uv python 3.10/3.13. Owner's from-scratch install test is waiting at 'ставь' — do not continue it until CI is green. Profile is clean: no dev-framework plugin/marketplace installed.
+- Note: PAUSED 2026-09-22. v1.2.1 pushed + tagged (hook runs plugin-owned navigate.py; README 'What the Claude Code plugin runs'). CI RED on all 4 jobs (run for d07852e). Known so far: (1) py3.13 test_legacy_zero_test_command_is_not_success: finish stderr lacks 'test evidence' — 3.13 prints NO TESTS RAN and exits 5, the gate message differs; (2) SyntaxWarning invalid escape in template/.devframework/hostcheck.py:70 docstring (make it a raw string); (3) py3.10 jobs (win+ubuntu) failures not yet read: gh run view --log-failed. Local Windows py3.11 is green (112 tests, 38s) — reproduce with uv python 3.10/3.13. Owner's from-scratch install test is waiting at 'ставь' — do not continue it until CI is green. Profile is clean: no dev-framework plugin/marketplace installed.
 
 
 ### 2026-09-22 (written by navigate.py handoff)
-- Branch/commit: main @ 9d11ad4; uncommitted: 17 file(s)
+- Branch/commit: main @ c40a454; uncommitted: 17 file(s)
 - Open items: 17; next: [8] Eval REPORT template gets the 🛠️ Tech / 💬 Message shape itself (eval defect found in the clean run)
 - doctor: READY (structure/configuration; tests not run — run `check.py finish`)
 - Note: Self-hosting landed: the repository now runs on its own framework (generated .devframework is git-ignored, refresh command in PROJECT.md). doctor READY, finish PASSED 110 tests/2 skipped. Claude Code cache is a junction to this repo, so edits are live without reinstall. Uncommitted: AGENTS.md/CLAUDE.md replaced by the framework contract (old maintainer rules moved into PROJECT.md), .gitignore, PROJECT.md, new docs seeds, scripts/run_tests.sh, UTF-8 git decoding fix in template navigate/devlog + its regression test. Nothing committed or pushed.

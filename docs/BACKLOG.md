@@ -1,7 +1,7 @@
 # DEV Framework backlog
 
 Current release record, 24 September 2026: tag `dev-framework--v1.6.0` is on `origin/main`, and CI
-for `9efa0d7` was green. The v0.2 notes below are the 31 August record. They are not the current
+for `e868b23` was green. The v0.2 notes below are the 31 August record. They are not the current
 "not published" status.
 
 ## In progress
@@ -49,4 +49,4 @@ for `9efa0d7` was green. The v0.2 notes below are the 31 August record. They are
 
 ## Recently finished
 
-- Initial documentation package — d3d63d2; historical plan in archive/PLAN.md.
+- Initial documentation package — 6d748bc; historical plan in archive/PLAN.md.

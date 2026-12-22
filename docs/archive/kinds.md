@@ -38,10 +38,10 @@ Recording them here is what stops them being rediscovered as bugs.
 ## Handoff — update at every portion boundary and provider switch
 
 ### 2026-09-23 (written by navigate.py handoff)
-- Branch/commit: main @ 592a59c; uncommitted: 1 file(s)
+- Branch/commit: main @ 0b9b5c6; uncommitted: 1 file(s)
 - Open items: 0 — programme finished
 - doctor: READY (structure/configuration; tests not run — run `check.py finish`)
-- Note: v1.3.0 released 2026-09-23 (592a59c, tag dev-framework--v1.3.0), CI green 4/4. Kinds product/tool/explore, run_smoke.py, GUIDE.html, promotion, init asks name→kind→scale→devlog. Next: owner's live test of a tool install; then hosts phase 0.
+- Note: v1.3.0 released 2026-09-23 (0b9b5c6, tag dev-framework--v1.3.0), CI green 4/4. Kinds product/tool/explore, run_smoke.py, GUIDE.html, promotion, init asks name→kind→scale→devlog. Next: owner's live test of a tool install; then hosts phase 0.
 
 
 - Branch/base commit and task-owned uncommitted changes:

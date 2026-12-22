@@ -1,4 +1,4 @@
-# Run 2026-09-21 14:05 — variant **plugin** v0.4.0 + fixes (2cfaf9f), gpt-5.6-terra, profile `mastermind` cleaned first
+# Run 2026-09-21 14:05 — variant **plugin** v0.4.0 + fixes (f991229), gpt-5.6-terra, profile `mastermind` cleaned first
 
 Clean start: plugin dir, copied skills and config entries removed from the profile; Desktop restarted before and after
 the install. Each session holds the install attempt (2–4 calls) plus the task after the restart.
