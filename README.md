@@ -9,7 +9,15 @@
 
 **Stop vibecoding chaos with an AI-native workflow that keeps architecture, use cases, tests, and documentation connected.**
 
-This is the first, foundational version of my method for building software with AI agents: free, open and usable on its own. The full system, with orchestration across models and computers, a project monitor and night batches, is [DF next](#df-next-the-full-version), a paid product. [Contact me](https://www.linkedin.com/in/lmofficial/) for access.
+This is the first, foundational version of my method for building software with AI agents: free, open and usable on its own. It is also the first of three steps:
+
+| Step | What it is | For | Price |
+|---|---|---|---|
+| 1. **DEV Framework** (you are here) | the foundation: connected project documents and proof gates | one repository, any coding agent | free, MIT |
+| 2. [vibe-relay](https://github.com/trenthalden/vibe-relay) | the community demo of DF next: its basic loop as a Hermes plugin | one repository in Hermes Agent | free |
+| 3. [DF next](#df-next-the-full-version) | the full system: many projects, models and computers from one control room | your whole portfolio or team | paid, on request |
+
+Each step works without the next one. For DF next access, [contact me](https://www.linkedin.com/in/lmofficial/).
 
 ## Why this exists
 
@@ -170,6 +178,8 @@ DEV Framework is the free foundation: one repository, its documents and its gate
 
 **[Message me on LinkedIn](https://www.linkedin.com/in/lmofficial/)** for a demo, access, or help setting it up for your team. Repository: [trenthalden/df-next](https://github.com/trenthalden/df-next) (private, so GitHub shows 404 until you are given access).
 
+**Try the basics first.** The core loop of the DF next prototype is free for the community as the Hermes plugin [vibe-relay](https://github.com/trenthalden/vibe-relay), listed in the official Hermes plugin catalog: it hands coding to a cheaper model when your quota runs low, accepts work only after a green gate on the real diff, pauses at the limit and resumes after the reset, and runs a night shift with a morning report.
+
 ![DF next: questions and acceptance on the left, project status, quotas and computers on the right](assets/df-next-monitor.png)
 
 *The real DF next interface with demo projects. The interface is in Russian today; the text here is translated.*
@@ -230,14 +240,17 @@ DEV Framework is the free foundation: one repository, its documents and its gate
 
 **What it needs:** [Hermes Agent](https://hermes-agent.nousresearch.com/docs) and a Mac for the monitor. Extra computers can run macOS or Windows. It also works with a single model account.
 
-| | DEV Framework | DF next |
-|---|---|---|
-| Price | free, MIT | paid, on request |
-| Scope | one repository | many projects at once |
-| Project documents, use cases, `doctor` and `finish` gates | yes | yes |
-| Agent orchestration, model router, several computers | no | yes |
-| Monitor, widget, question and acceptance queue | no | yes |
-| Night batches | no | yes |
+| | DEV Framework | vibe-relay | DF next |
+|---|---|---|---|
+| Price | free, MIT | free | paid, on request |
+| Scope | one repository | one repository | many projects at once |
+| Works in | Hermes, Claude Code, Cursor, any agent with a shell | Hermes Agent | Hermes Agent, with a Mac for the monitor |
+| Project documents, use cases, `doctor` and `finish` gates | yes | yes, included | yes |
+| Choosing a model by quota | no | your model or one cheaper executor | several accounts, worker classes and local models |
+| Acceptance | gates you run | allowed paths and a green gate | also named tests that must really run, and your acceptance queue |
+| Pause at the limit and resume | no | yes | yes |
+| Night work | no | night shift for one repository | batches across projects and computers |
+| Monitor, widget, questions with options, several computers | no | no | yes |
 
 ## Contributing
 
