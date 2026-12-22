@@ -14,7 +14,7 @@ This is the first, foundational version of my method for building software with 
 | Step | What it is | For | Price |
 |---|---|---|---|
 | 1. **DEV Framework** (you are here) | the foundation: connected project documents and proof gates | one repository, any coding agent | free, MIT |
-| 2. [vibe-relay](https://github.com/trenthalden/vibe-relay) | the community demo of DF next: its basic loop as a Hermes plugin | one repository in Hermes Agent | free |
+| 2. [vibe-relay](https://github.com/trenthalden/vibe-relay) | the community demo of DF next: its basic loop as a Hermes plugin | one repository in Hermes Agent | free, MIT |
 | 3. [DF next](#df-next-the-full-version) | the full system: many projects, models and computers from one control room | your whole portfolio or team | paid, on request |
 
 Each step works without the next one. For DF next access, [contact me](https://www.linkedin.com/in/lmofficial/).
@@ -242,7 +242,7 @@ DEV Framework is the free foundation: one repository, its documents and its gate
 
 | | DEV Framework | vibe-relay | DF next |
 |---|---|---|---|
-| Price | free, MIT | free | paid, on request |
+| Price | free, MIT | free, MIT | paid, on request |
 | Scope | one repository | one repository | many projects at once |
 | Works in | Hermes, Claude Code, Cursor, any agent with a shell | Hermes Agent | Hermes Agent, with a Mac for the monitor |
 | Project documents, use cases, `doctor` and `finish` gates | yes | yes, included | yes |
